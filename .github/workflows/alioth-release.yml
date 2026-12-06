@@ -168,17 +168,6 @@ jobs:
           sed -i -e '/CONFIG_KSU_LSM_SECURITY_HOOKS=y/c\# CONFIG_KSU_LSM_SECURITY_HOOKS is not set;' arch/arm64/configs/vendor/alioth_defconfig
           sed -i -e '/CONFIG_KSU_HEURISTIC_IN_TREE_BUILD=y/c\# CONFIG_KSU_HEURISTIC_IN_TREE_BUILD is not set;' arch/arm64/configs/vendor/alioth_defconfig
 
-      - name: Setup KernelSU-Next (Apply only for kernel 1)
-        if: matrix.kernel == 1
-        run: |
-          cd kernel_tree
-          rm -rf drivers/kernelsu KernelSU drivers/kernelsu~HEAD
-          sed -i '/obj-y += kernelsu\//d' drivers/Makefile
-          curl -LSs "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/next/kernel/setup.sh" | bash -s legacy
-          sed -i '/^CONFIG_KSU_/d' arch/arm64/configs/vendor/alioth_defconfig
-          echo "CONFIG_KSU=y" >> arch/arm64/configs/vendor/alioth_defconfig
-          echo "CONFIG_KPROBES=y" >> arch/arm64/configs/vendor/alioth_defconfig
-          echo "CONFIG_KPROBE_EVENTS=y" >> arch/arm64/configs/vendor/alioth_defconfig
       - name: Change different battery type
         if: matrix.kernel == 3 || matrix.kernel == 4
         run: |
